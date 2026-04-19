@@ -1,39 +1,48 @@
-# BlickSolutions Shopping List
-
-Initial bootstrap for the BlickSolutions full-stack submission.
+# Shopping List App
 
 ## Stack
 
-- React + TypeScript frontend
-- Express + TypeScript backend
-- MongoDB via Docker Compose
+- React + TypeScript im Frontend
+- Mantine + Zustand im Frontend
+- Express + TypeScript im Backend
+- MongoDB + Mongoose für Persistenz
+- Docker Compose für MongoDB im lokalen Setup
 
-## Structure
+## Setup
 
-```text
-.
-├── backend
-├── frontend
-├── docker-compose.yml
-└── package.json
-```
+Voraussetzungen:
+- Node.js
+- npm
+- Docker Desktop oder eine lokale Docker-Engine
 
-## Scripts
+1. Abhängigkeiten im Projekt-Root installieren:
 
-From the repository root:
+   ```bash
+   npm install
+   ```
 
-```bash
-npm install
-npm run dev
-npm run build
-```
+2. Sicherstellen, dass Docker läuft.
 
-## Notes
+3. Den kompletten lokalen Stack starten:
 
-This branch contains the project scaffold only:
+   ```bash
+   npm run dev
+   ```
 
-- separate frontend and backend workspaces
-- shared root scripts
-- MongoDB compose setup
-- placeholder UI and backend health endpoint
+4. Die Anwendung im Browser öffnen:
 
+   ```text
+   http://localhost:5173
+   ```
+
+`npm run dev` startet MongoDB, das Express-Backend auf `http://localhost:4000` und das React-Frontend auf `http://localhost:5173`.
+
+Für das Standard-Setup sind keine `.env`-Dateien erforderlich. Beispiel-Dateien liegen in `backend/.env.example` und `frontend/.env.example`.
+
+## API
+
+- `GET /items`
+- `POST /items`
+- `PUT /items/:id`
+- `DELETE /items/:id`
+- `GET /health`
